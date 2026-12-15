@@ -1,5 +1,9 @@
 """Move photos dropped into add-to-gallery/ into the site's gallery.
 
+Photos inside a subfolder (add-to-gallery/Dark Studio/x.jpg) go into the
+gallery section with that name; a new name makes a new section at the top.
+Loose photos go into a "Latest" section.
+
 For each image: save a web-sized JPEG in uploads/, a WebP thumbnail in
 uploads/t/, add it to the top of gallery.json, and delete the original
 from add-to-gallery/. Run by .github/workflows/add-gallery-photos.yml.
@@ -40,7 +44,7 @@ def unique_slug(base):
 
 def main():
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
-    photos = sorted(p for p in INBOX.iterdir() if p.suffix.lower() in EXTS)
+    photos = sorted(p for p in INBOX.rglob("*") if p.is_file() and p.suffix.lower() in EXTS)
     added = []
     for path in photos:
         try:
@@ -55,9 +59,15 @@ def main():
         thumb = img.copy()
         thumb.thumbnail((THUMB_MAX, THUMB_MAX), Image.LANCZOS)
         thumb.save(THUMBS / f"{slug}.webp", quality=82)
-        added.append({"src": f"uploads/{slug}.jpg", "ratio": round(img.width / img.height, 3)})
+        entry = {"src": f"uploads/{slug}.jpg", "ratio": round(img.width / img.height, 3)}
+        if path.parent != INBOX:
+            entry["shoot"] = path.parent.name.strip()
+        added.append(entry)
         path.unlink()
         print(f"added {path.name} -> uploads/{slug}.jpg ({img.width}x{img.height})")
+    for folder in sorted((p for p in INBOX.rglob("*") if p.is_dir()), reverse=True):
+        if not any(folder.iterdir()):
+            folder.rmdir()  # empty shoot folders left behind
     if added:
         # newest uploads go to the top of the gallery
         MANIFEST.write_text(json.dumps(added[::-1] + manifest, indent=2) + "\n")

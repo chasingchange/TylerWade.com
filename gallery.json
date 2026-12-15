@@ -1,18 +1,22 @@
 [
   {
     "src": "uploads/april-23-2026-by-glenn-adams.jpg",
-    "ratio": 0.667
+    "ratio": 0.667,
+    "shoot": "Dark Studio"
   },
   {
     "src": "uploads/april-23-2026-by-glenn-adams-3.jpg",
-    "ratio": 0.667
+    "ratio": 0.667,
+    "shoot": "Dark Studio"
   },
   {
     "src": "uploads/april-23-2026-by-glenn-adams-2.jpg",
-    "ratio": 0.667
+    "ratio": 0.667,
+    "shoot": "Dark Studio"
   },
   {
     "src": "uploads/april-23-2026-by-glenn-adams-1.jpg",
-    "ratio": 0.667
+    "ratio": 0.667,
+    "shoot": "Dark Studio"
   }
 ]
