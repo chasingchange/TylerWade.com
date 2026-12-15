@@ -110,19 +110,9 @@
       </div>
 
 
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px clamp(18px,3vw,34px); font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; padding-bottom:clamp(30px,5vw,52px);">
-        <sc-for list="{{ galSections }}" as="sec" hint-placeholder-count="5">
-          <span onClick="{{ sec.onJump }}" style="cursor:pointer; color:#eaeaea; opacity:.8;" style-hover="opacity:1; color:#dcd0ff;">{{ sec.title }} <span style="opacity:.5;">{{ sec.count }}</span></span>
-        </sc-for>
-      </div>
-
-      <div ref="{{ galRef }}" style="display:flex; flex-direction:column; gap:clamp(48px,7vw,96px);">
+      <div ref="{{ galRef }}" style="display:flex; flex-direction:column; gap:clamp(28px,4vw,48px);">
         <sc-for list="{{ galSections }}" as="sec" hint-placeholder-count="3">
-          <section id="{{ sec.id }}" style="scroll-margin-top:{{ sec.offset }};">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 18px; padding-bottom:16px; margin-bottom:14px; border-bottom:1px solid rgba(234,234,234,.14); font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
-              <h2 style="margin:0; font-weight:600; font-size:clamp(20px,2.6vw,28px); letter-spacing:-.02em; color:#eaeaea;">{{ sec.title }}</h2>
-              <span style="font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#dcd0ff; opacity:.85;">{{ sec.meta }}</span>
-            </div>
+          <section>
             <div style="display:flex; align-items:flex-start; gap:8px;">
               <sc-for list="{{ sec.cols }}" as="col" hint-placeholder-count="4">
                 <div style="flex: {{ col.flex }}; min-width:0; display:flex; flex-direction:column; gap:8px;">
@@ -301,6 +291,7 @@ class Component extends DCLogic {
     { shoot: "Dark Studio", src: "uploads/lr3.jpg", caption: "Portrait", cat: "portrait", w: "clamp(240px,22vw,320px)", ar: "4/5", pos: "50% 12%" },
     { shoot: "Dark Studio", src: "uploads/lr15.jpg", caption: "Fitness", cat: "fitness", w: "clamp(220px,20vw,300px)", ar: "5/4", pos: "center" },
     { shoot: "Dark Studio", src: "uploads/profile-main.jpg", caption: "Portrait — main", cat: "portrait", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 18%" },
+    { shoot: "Dark Studio", src: "uploads/DSC_0804.jpg", caption: "Studio — editorial", cat: "editorial", w: "clamp(240px,22vw,330px)", ar: "2/3", pos: "52% 22%" },
     // Light Studio
     { shoot: "Light Studio", src: "uploads/fitness-tee.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
     { shoot: "Light Studio", src: "uploads/fitness-towel.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
@@ -308,9 +299,12 @@ class Component extends DCLogic {
     { shoot: "Light Studio", src: "uploads/fitness-look-down.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
     { shoot: "Light Studio", src: "uploads/fitness-bench.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
     { shoot: "Light Studio", src: "uploads/fitness-flex.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { shoot: "Light Studio", src: "uploads/editorial-jeans.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { shoot: "Light Studio", src: "uploads/editorial-jeans-smile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { shoot: "Light Studio", src: "uploads/editorial-profile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/IMG_0944.jpg", caption: "Headshot", cat: "portrait", w: "clamp(220px,20vw,300px)", ar: "3/4", pos: "50% 22%" },
+    { shoot: "Light Studio", src: "uploads/lr54.jpg", caption: "Editorial", cat: "editorial", w: "clamp(260px,26vw,380px)", ar: "1/1", pos: "50% 15%" },
+    // Black & White
+    { shoot: "Black & White", src: "uploads/editorial-jeans.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Black & White", src: "uploads/editorial-jeans-smile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Black & White", src: "uploads/editorial-profile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
     // Beach & Dock
     { shoot: "Beach & Dock", weight: 1.35, src: "uploads/DSC08648-c88e36ef.jpg", cat: "swim", w: "clamp(280px,30vw,410px)", ar: "2/3", pos: "50% 40%" },
     { shoot: "Beach & Dock", weight: 0.85, src: "uploads/DSC08792-b74bff54.jpg", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 45%" },
@@ -328,20 +322,17 @@ class Component extends DCLogic {
     { shoot: "Track & Field", src: "uploads/field-stand.jpg", caption: "Field — portrait", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 30%" },
     { shoot: "Track & Field", src: "uploads/track-legs.jpg", caption: "Track — detail", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "5/4", pos: "50% 45%" },
     { shoot: "Track & Field", src: "uploads/track-stretch.jpg", caption: "Track — stretch", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "2/3", pos: "50% 35%" },
-    // Portraits
-    { shoot: "Portraits", src: "uploads/IMG_0944.jpg", caption: "Headshot", cat: "portrait", w: "clamp(220px,20vw,300px)", ar: "3/4", pos: "50% 22%" },
-    { shoot: "Portraits", src: "uploads/lr54.jpg", caption: "Editorial", cat: "editorial", w: "clamp(260px,26vw,380px)", ar: "1/1", pos: "50% 15%" },
-    { shoot: "Portraits", src: "uploads/DSC_0804.jpg", caption: "Studio — editorial", cat: "editorial", w: "clamp(240px,22vw,330px)", ar: "2/3", pos: "52% 22%" },
   ];
 
-  // gallery sections, in page order. Photos uploaded with a new shoot name
-  // (a subfolder of add-to-gallery/) get their own section at the top.
+  // look-alike groups, in page order (internal names only, never shown).
+  // Uploads in a subfolder of add-to-gallery/ join the group with that name;
+  // an unknown name starts a new group at the top.
   shoots = [
-    { title: "Dark Studio", meta: "Glenn Adams · 2026" },
-    { title: "Light Studio", meta: "Fitness & black-and-white" },
-    { title: "Beach & Dock", meta: "On location" },
-    { title: "Track & Field", meta: "On location" },
-    { title: "Portraits", meta: "Headshots & more" },
+    { title: "Dark Studio" },
+    { title: "Light Studio" },
+    { title: "Black & White" },
+    { title: "Beach & Dock" },
+    { title: "Track & Field" },
   ];
 
   cats = [
