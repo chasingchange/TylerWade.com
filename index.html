@@ -110,21 +110,15 @@
       </div>
 
 
-      <div ref="{{ galRef }}" style="display:flex; flex-direction:column; gap:clamp(28px,4vw,48px);">
-        <sc-for list="{{ galSections }}" as="sec" hint-placeholder-count="3">
-          <section>
-            <div style="display:flex; align-items:flex-start; gap:8px;">
-              <sc-for list="{{ sec.cols }}" as="col" hint-placeholder-count="4">
-                <div style="flex: {{ col.flex }}; min-width:0; display:flex; flex-direction:column; gap:8px;">
-                  <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
-                    <div onClick="{{ it.onOpen }}" style="cursor:zoom-in; background:#141416; aspect-ratio: {{ it.ratio }}; overflow:hidden;">
-                      <img src="{{ it.thumb }}" alt="" loading="lazy" style="display:block; width:100%; height:100%; object-fit:contain; pointer-events:none;">
-                    </div>
-                  </sc-for>
-                </div>
-              </sc-for>
-            </div>
-          </section>
+      <div ref="{{ galRef }}" style="display:flex; align-items:flex-start; gap:8px;">
+        <sc-for list="{{ galCols }}" as="col" hint-placeholder-count="5">
+          <div style="flex: {{ col.flex }}; min-width:0; display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="5">
+              <div onClick="{{ it.onOpen }}" style="cursor:zoom-in; background:#141416; aspect-ratio: {{ it.ratio }}; overflow:hidden;">
+                <img src="{{ it.thumb }}" alt="" loading="lazy" style="display:block; width:100%; height:100%; object-fit:contain; pointer-events:none;">
+              </div>
+            </sc-for>
+          </div>
         </sc-for>
       </div>
 
@@ -685,18 +679,6 @@ class Component extends DCLogic {
     "uploads/fitness-towel.jpg": 0.75, "uploads/fitness-neck.jpg": 0.75, "uploads/fitness-look-down.jpg": 0.75, "uploads/fitness-bench.jpg": 0.75,
     "uploads/editorial-jeans.jpg": 0.75, "uploads/editorial-jeans-smile.jpg": 0.75, "uploads/editorial-profile.jpg": 0.75, "uploads/fitness-flex.jpg": 0.75, "uploads/fitness-tee.jpg": 0.75 };
 
-  galSections() {
-    return this.sections().map(sh => {
-      const id = "shoot-" + sh.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      return {
-        id, title: sh.title, meta: sh.meta, count: String(sh.items.length),
-        offset: (this.state.navH || 84) + 16 + "px",
-        cols: this.cols(sh.items),
-        onJump: () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); },
-      };
-    });
-  }
-
   // unequal-width columns; every photo uncropped at its real ratio, placed in the shortest column
   cols(list) {
     const W = this.state.contW || 1200, gap = 8;
@@ -832,7 +814,7 @@ class Component extends DCLogic {
       lbDisplay: this.state.lb ? "flex" : "none",
       lbClose: () => this.setState({ lb: null }),
       galRef: (el) => { this.galEl = el; },
-      galSections: this.galSections(),
+      galCols: this.cols(this.order()),
       heroIsMono: tone === "Black & white" && this.state.vw >= 700,
       heroIsColor: tone !== "Black & white" && this.state.vw >= 700,
       heroNarrowMono: tone === "Black & white" && this.state.vw < 700,
