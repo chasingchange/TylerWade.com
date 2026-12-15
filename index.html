@@ -277,40 +277,56 @@ class Component extends DCLogic {
   state = { page: "home", cat: "all", order: null, extra: [], dragSrc: null, dragOver: null, contW: 0, work: "books", lb: null, navH: 0, vw: typeof window !== "undefined" ? window.innerWidth : 1200 };
 
   items = [
-    { src: "uploads/track-stretch.jpg", caption: "Track — stretch", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "2/3", pos: "50% 35%" },
-    { src: "uploads/track-stride.jpg", caption: "Track — stride", cat: "fitness", w: "clamp(260px,26vw,360px)", ar: "1/1", pos: "50% 45%" },
-    { src: "uploads/track-run-away.jpg", caption: "Track — sprint", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 40%" },
-    { src: "uploads/field-stand.jpg", caption: "Field — portrait", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 30%" },
-    { src: "uploads/track-legs.jpg", caption: "Track — detail", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "5/4", pos: "50% 45%" },
-    { weight: 1.35, src: "uploads/DSC08648-c88e36ef.jpg", cat: "swim", w: "clamp(280px,30vw,410px)", ar: "2/3", pos: "50% 40%" },
-    { weight: 0.85, src: "uploads/DSC08792-b74bff54.jpg", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 45%" },
-    { weight: 1.1, src: "uploads/DSC08888-315cc43c.jpg", cat: "swim", w: "clamp(260px,26vw,360px)", ar: "3/4", pos: "50% 35%" },
-    { weight: 0.8, src: "uploads/DSC08663-a09dd446.jpg", cat: "athletic", w: "clamp(240px,22vw,320px)", ar: "1/1", pos: "50% 55%" },
-    { weight: 1.25, src: "uploads/DSC09002.jpg", cat: "swim", w: "clamp(280px,28vw,390px)", ar: "2/3", pos: "50% 50%" },
-    { weight: 1.15, src: "uploads/DSC08694-a649ab51.jpg", cat: "swim", w: "clamp(320px,34vw,470px)", ar: "3/4", pos: "50% 45%" },
-    { weight: 0.9, src: "uploads/DSC08688-db0de1bc.jpg", cat: "swim", w: "clamp(240px,24vw,330px)", ar: "5/4", pos: "50% 45%" },
-    { weight: 1.2, src: "uploads/DSC08757-e0e6add4.jpg", cat: "swim", w: "clamp(260px,26vw,360px)", ar: "4/5", pos: "50% 40%" },
-    { weight: 0.85, src: "uploads/DSC08810-b79e6125.jpg", cat: "swim", w: "clamp(240px,22vw,320px)", ar: "2/3", pos: "50% 40%" },
-    { weight: 1.3, src: "uploads/DSC08950.jpg", cat: "swim", w: "clamp(280px,28vw,390px)", ar: "3/4", pos: "50% 45%" },
-    { src: "uploads/DSC04427 from Lightroom.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(260px,28vw,380px)", ar: "1/1", pos: "50% 30%" },
-    { src: "uploads/Photo from Lightroom DSC05271.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(280px,30vw,410px)", ar: "2/3", pos: "50% 25%" },
-    { src: "uploads/lr3.jpg", caption: "Portrait", cat: "portrait", w: "clamp(240px,22vw,320px)", ar: "4/5", pos: "50% 12%" },
-    { src: "uploads/glenn2.jpg", caption: "Glenn Adams — Jan 2026", cat: "editorial", w: "clamp(320px,36vw,470px)", ar: "3/4", pos: "50% 18%" },
-    { src: "uploads/DSC_0804.jpg", caption: "Studio — editorial", cat: "editorial", w: "clamp(240px,22vw,330px)", ar: "2/3", pos: "52% 22%" },
-    { src: "uploads/lr15.jpg", caption: "Fitness", cat: "fitness", w: "clamp(220px,20vw,300px)", ar: "5/4", pos: "center" },
-    { src: "uploads/profile-main.jpg", caption: "Portrait — main", cat: "portrait", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 18%" },
-    { src: "uploads/lr54.jpg", caption: "Editorial", cat: "editorial", w: "clamp(260px,26vw,380px)", ar: "1/1", pos: "50% 15%" },
-    { src: "uploads/IMG_0944.jpg", caption: "Headshot", cat: "portrait", w: "clamp(220px,20vw,300px)", ar: "3/4", pos: "50% 22%" },
-    { src: "uploads/fitness-towel.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/fitness-neck.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/fitness-look-down.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/fitness-bench.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/editorial-jeans.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/editorial-jeans-smile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/editorial-profile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/fitness-flex.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/fitness-tee.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
-    { src: "uploads/DSC05069.jpg", caption: "Test", cat: "portrait", w: "clamp(220px,21vw,300px)", ar: "2/3", pos: "center" },
+    // Dark Studio
+    { shoot: "Dark Studio", src: "uploads/glenn2.jpg", caption: "Glenn Adams — Jan 2026", cat: "editorial", w: "clamp(320px,36vw,470px)", ar: "3/4", pos: "50% 18%" },
+    { shoot: "Dark Studio", src: "uploads/DSC05069.jpg", caption: "Test", cat: "portrait", w: "clamp(220px,21vw,300px)", ar: "2/3", pos: "center" },
+    { shoot: "Dark Studio", src: "uploads/DSC04427 from Lightroom.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(260px,28vw,380px)", ar: "1/1", pos: "50% 30%" },
+    { shoot: "Dark Studio", src: "uploads/Photo from Lightroom DSC05271.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(280px,30vw,410px)", ar: "2/3", pos: "50% 25%" },
+    { shoot: "Dark Studio", src: "uploads/lr3.jpg", caption: "Portrait", cat: "portrait", w: "clamp(240px,22vw,320px)", ar: "4/5", pos: "50% 12%" },
+    { shoot: "Dark Studio", src: "uploads/lr15.jpg", caption: "Fitness", cat: "fitness", w: "clamp(220px,20vw,300px)", ar: "5/4", pos: "center" },
+    { shoot: "Dark Studio", src: "uploads/profile-main.jpg", caption: "Portrait — main", cat: "portrait", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 18%" },
+    { shoot: "Dark Studio", src: "uploads/DSC_0804.jpg", caption: "Studio — editorial", cat: "editorial", w: "clamp(240px,22vw,330px)", ar: "2/3", pos: "52% 22%" },
+    // Light Studio
+    { shoot: "Light Studio", src: "uploads/fitness-tee.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/fitness-towel.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/fitness-neck.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/fitness-look-down.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/fitness-bench.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/fitness-flex.jpg", caption: "Fitness — studio", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Light Studio", src: "uploads/IMG_0944.jpg", caption: "Headshot", cat: "portrait", w: "clamp(220px,20vw,300px)", ar: "3/4", pos: "50% 22%" },
+    { shoot: "Light Studio", src: "uploads/lr54.jpg", caption: "Editorial", cat: "editorial", w: "clamp(260px,26vw,380px)", ar: "1/1", pos: "50% 15%" },
+    // Black & White
+    { shoot: "Black & White", src: "uploads/editorial-jeans.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Black & White", src: "uploads/editorial-jeans-smile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    { shoot: "Black & White", src: "uploads/editorial-profile.jpg", caption: "Editorial — studio", cat: "editorial", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 30%" },
+    // Beach & Dock
+    { shoot: "Beach & Dock", weight: 1.35, src: "uploads/DSC08648-c88e36ef.jpg", cat: "swim", w: "clamp(280px,30vw,410px)", ar: "2/3", pos: "50% 40%" },
+    { shoot: "Beach & Dock", weight: 0.85, src: "uploads/DSC08792-b74bff54.jpg", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 45%" },
+    { shoot: "Beach & Dock", weight: 1.1, src: "uploads/DSC08888-315cc43c.jpg", cat: "swim", w: "clamp(260px,26vw,360px)", ar: "3/4", pos: "50% 35%" },
+    { shoot: "Beach & Dock", weight: 0.8, src: "uploads/DSC08663-a09dd446.jpg", cat: "athletic", w: "clamp(240px,22vw,320px)", ar: "1/1", pos: "50% 55%" },
+    { shoot: "Beach & Dock", weight: 1.25, src: "uploads/DSC09002.jpg", cat: "swim", w: "clamp(280px,28vw,390px)", ar: "2/3", pos: "50% 50%" },
+    { shoot: "Beach & Dock", weight: 1.15, src: "uploads/DSC08694-a649ab51.jpg", cat: "swim", w: "clamp(320px,34vw,470px)", ar: "3/4", pos: "50% 45%" },
+    { shoot: "Beach & Dock", weight: 0.9, src: "uploads/DSC08688-db0de1bc.jpg", cat: "swim", w: "clamp(240px,24vw,330px)", ar: "5/4", pos: "50% 45%" },
+    { shoot: "Beach & Dock", weight: 1.2, src: "uploads/DSC08757-e0e6add4.jpg", cat: "swim", w: "clamp(260px,26vw,360px)", ar: "4/5", pos: "50% 40%" },
+    { shoot: "Beach & Dock", weight: 0.85, src: "uploads/DSC08810-b79e6125.jpg", cat: "swim", w: "clamp(240px,22vw,320px)", ar: "2/3", pos: "50% 40%" },
+    { shoot: "Beach & Dock", weight: 1.3, src: "uploads/DSC08950.jpg", cat: "swim", w: "clamp(280px,28vw,390px)", ar: "3/4", pos: "50% 45%" },
+    // Track & Field
+    { shoot: "Track & Field", src: "uploads/track-stride.jpg", caption: "Track — stride", cat: "fitness", w: "clamp(260px,26vw,360px)", ar: "1/1", pos: "50% 45%" },
+    { shoot: "Track & Field", src: "uploads/track-run-away.jpg", caption: "Track — sprint", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "3/4", pos: "50% 40%" },
+    { shoot: "Track & Field", src: "uploads/field-stand.jpg", caption: "Field — portrait", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "4/5", pos: "50% 30%" },
+    { shoot: "Track & Field", src: "uploads/track-legs.jpg", caption: "Track — detail", cat: "athletic", w: "clamp(240px,24vw,340px)", ar: "5/4", pos: "50% 45%" },
+    { shoot: "Track & Field", src: "uploads/track-stretch.jpg", caption: "Track — stretch", cat: "fitness", w: "clamp(240px,24vw,340px)", ar: "2/3", pos: "50% 35%" },
+  ];
+
+  // look-alike groups, in page order (internal names only, never shown).
+  // Uploads in a subfolder of add-to-gallery/ join the group with that name;
+  // an unknown name starts a new group at the top.
+  shoots = [
+    { title: "Dark Studio" },
+    { title: "Light Studio" },
+    { title: "Black & White" },
+    { title: "Beach & Dock" },
+    { title: "Track & Field" },
   ];
 
   cats = [
@@ -348,14 +364,20 @@ class Component extends DCLogic {
     return (this.state.extra || []).concat(this.items);
   }
 
-  order() {
+  // every photo in page order: section by section, uploads first within each
+  sections() {
     const all = this.allItems();
-    const saved = this.state.order;
-    if (!saved) return all;
-    const byId = Object.fromEntries(all.map(i => [i.src, i]));
-    const listed = saved.map(src => byId[src]).filter(Boolean);
-    const rest = all.filter(i => !saved.includes(i.src));
-    return rest.concat(listed);
+    const known = this.shoots.map(x => x.title);
+    const fresh = [];
+    all.forEach(i => { const t = i.shoot || "Latest"; if (!known.includes(t) && !fresh.includes(t)) fresh.push(t); });
+    const list = fresh.map(t => ({ title: t, meta: "New" })).concat(this.shoots);
+    return list
+      .map(sh => ({ ...sh, items: all.filter(i => (i.shoot || "Latest") === sh.title) }))
+      .filter(sh => sh.items.length);
+  }
+
+  order() {
+    return this.sections().reduce((acc, sh) => acc.concat(sh.items), []);
   }
 
   move(fromSrc, toSrc) {
@@ -658,13 +680,13 @@ class Component extends DCLogic {
     "uploads/editorial-jeans.jpg": 0.75, "uploads/editorial-jeans-smile.jpg": 0.75, "uploads/editorial-profile.jpg": 0.75, "uploads/fitness-flex.jpg": 0.75, "uploads/fitness-tee.jpg": 0.75 };
 
   // unequal-width columns; every photo uncropped at its real ratio, placed in the shortest column
-  cols() {
+  cols(list) {
     const W = this.state.contW || 1200, gap = 8;
     const flex = W >= 1000 ? [1.3, 1, 1.18, 0.86, 1.22] : W >= 640 ? [1.25, 0.95, 1.12] : [1.15, 1];
     const total = flex.reduce((a, b) => a + b, 0);
     const avail = W - gap * (flex.length - 1);
     const cols = flex.map(f => ({ flex: f + " 1 0", width: avail * f / total, h: 0, items: [] }));
-    this.order().forEach(i => {
+    list.forEach(i => {
       const r = i.ratio || this.realRatios[i.src] || 0.667;
       const c = cols.reduce((best, col) => (col.h < best.h ? col : best), cols[0]);
       const t = this.tile(i);
@@ -792,7 +814,7 @@ class Component extends DCLogic {
       lbDisplay: this.state.lb ? "flex" : "none",
       lbClose: () => this.setState({ lb: null }),
       galRef: (el) => { this.galEl = el; },
-      galCols: this.cols(),
+      galCols: this.cols(this.order()),
       heroIsMono: tone === "Black & white" && this.state.vw >= 700,
       heroIsColor: tone !== "Black & white" && this.state.vw >= 700,
       heroNarrowMono: tone === "Black & white" && this.state.vw < 700,
